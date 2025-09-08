@@ -1,0 +1,157 @@
+/* 扁平化图标样式 */
+
+/* 基础图标样式 */
+.icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  vertical-align: middle;
+}
+
+.icon-small {
+  width: 16px;
+  height: 16px;
+}
+
+.icon-medium {
+  width: 32px;
+  height: 32px;
+}
+
+.icon-large {
+  width: 48px;
+  height: 48px;
+}
+
+/* IconPark图标定义 */
+.icon-fish {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><path d="M44 24C44 35.0457 35.0457 44 24 44C12.9543 44 4 35.0457 4 24C4 12.9543 12.9543 4 24 4C35.0457 4 44 12.9543 44 24Z" fill="%23FFD100" stroke="%23333" stroke-width="4"/><path d="M18 24C18 27.3137 20.6863 30 24 30C27.3137 30 30 27.3137 30 24C30 20.6863 27.3137 18 24 18C20.6863 18 18 20.6863 18 24Z" fill="%23333"/><path d="M22 22C22 23.1046 21.1046 24 20 24C18.8954 24 18 23.1046 18 22C18 20.8954 18.8954 20 20 20C21.1046 20 22 20.8954 22 22Z" fill="%23fff"/></svg>');
+}
+
+.icon-star {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><path d="M23.9986 5L17.8856 17.4776L4 19.4911L14.0589 29.2017L11.6544 43L23.9986 36.4192L36.3454 43L33.9586 29.2017L44 19.4911L30.1913 17.4776L23.9986 5Z" fill="%23FFD100" stroke="%23333" stroke-width="4" stroke-linejoin="round"/></svg>');
+}
+
+.icon-heart {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><path d="M15 8C8.92487 8 4 12.9249 4 19C4 30 17 40 24 42.3262C31 40 44 30 44 19C44 12.9249 39.0751 8 33 8C29.2797 8 26.1449 9.8589 24 12.6738C21.8551 9.8589 18.7203 8 15 8Z" fill="%23ef4444" stroke="%23333" stroke-width="4" stroke-linejoin="round"/></svg>');
+}
+
+.icon-trophy {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><path d="M8 8H40V18C40 25.732 33.732 32 26 32H22C14.268 32 8 25.732 8 18V8Z" fill="%23FFD100" stroke="%23333" stroke-width="4" stroke-linejoin="round"/><path d="M16 32V38H32V32" stroke="%23333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 38H36" stroke="%23333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12H4V18C4 20.2091 5.79086 22 8 22V12Z" fill="%23FFD100" stroke="%23333" stroke-width="4" stroke-linejoin="round"/><path d="M40 12H44V18C44 20.2091 42.2091 22 40 22V12Z" fill="%23FFD100" stroke="%23333" stroke-width="4" stroke-linejoin="round"/></svg>');
+}
+
+.icon-settings {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><path d="M36.7279 24C36.7279 31.0319 31.0319 36.7279 24 36.7279C16.9681 36.7279 11.2721 31.0319 11.2721 24C11.2721 16.9681 16.9681 11.2721 24 11.2721C31.0319 11.2721 36.7279 16.9681 36.7279 24Z" stroke="%236b7280" stroke-width="4"/><path d="M24 31C27.866 31 31 27.866 31 24C31 20.134 27.866 17 24 17C20.134 17 17 20.134 17 24C17 27.866 20.134 31 24 31Z" fill="%236b7280"/><path d="M24 7V1" stroke="%236b7280" stroke-width="4" stroke-linecap="round"/><path d="M24 47V41" stroke="%236b7280" stroke-width="4" stroke-linecap="round"/><path d="M10.9289 10.9289L6.80762 6.80762" stroke="%236b7280" stroke-width="4" stroke-linecap="round"/><path d="M41.1924 41.1924L37.0711 37.0711" stroke="%236b7280" stroke-width="4" stroke-linecap="round"/><path d="M7 24H1" stroke="%236b7280" stroke-width="4" stroke-linecap="round"/><path d="M47 24H41" stroke="%236b7280" stroke-width="4" stroke-linecap="round"/><path d="M10.9289 37.0711L6.80762 41.1924" stroke="%236b7280" stroke-width="4" stroke-linecap="round"/><path d="M41.1924 6.80762L37.0711 10.9289" stroke="%236b7280" stroke-width="4" stroke-linecap="round"/></svg>');
+}
+
+.icon-growth {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><path d="M6 36L16.5 25.5L24 33L42 15" stroke="%2310b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 15H42V22" stroke="%2310b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+}
+
+.icon-chat {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><path d="M44 6H4C4 6 4 6 4 6V32C4 32 4 32 4 32H11L16 42L21 32H44V6Z" fill="%2306b6d4" stroke="%23333" stroke-width="4" stroke-linejoin="round"/><path d="M14 18H34" stroke="%23fff" stroke-width="3" stroke-linecap="round"/><path d="M14 26H26" stroke="%23fff" stroke-width="3" stroke-linecap="round"/></svg>');
+}
+
+.icon-feed {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><path d="M9 42C9 42 9 33 9 24C9 15 15 9 24 9C33 9 39 15 39 24C39 33 39 42 39 42" stroke="%23dc2626" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="%23dc2626"/><circle cx="9" cy="42" r="3" fill="%23dc2626"/></svg>');
+}
+
+.icon-play {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><path d="M15 12V36L36 24L15 12Z" fill="%2316a34a" stroke="%23333" stroke-width="4" stroke-linejoin="round"/></svg>');
+}
+
+.icon-pet {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><ellipse cx="18.7" cy="13.5" rx="4.7" ry="6.5" fill="%23ec4899"/><ellipse cx="29.3" cy="13.5" rx="4.7" ry="6.5" fill="%23ec4899"/><ellipse cx="11" cy="27" rx="4" ry="5" fill="%23ec4899"/><ellipse cx="37" cy="27" rx="4" ry="5" fill="%23ec4899"/><path d="M24 44C31.732 44 38 37.732 38 30V22C38 14.268 31.732 8 24 8C16.268 8 10 14.268 10 22V30C10 37.732 16.268 44 24 44Z" fill="%23ec4899"/></svg>');
+}
+
+.icon-bubble {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" fill="%2306b6d4" fill-opacity="0.3"/><circle cx="24" cy="24" r="12" fill="%2306b6d4" fill-opacity="0.6"/><circle cx="24" cy="24" r="6" fill="%2306b6d4"/></svg>');
+}
+
+/* 动画效果 */
+.icon-animated {
+  transition: all 0.3s ease;
+}
+
+.icon-animated:hover {
+  transform: scale(1.1);
+}
+
+.icon-bounce {
+  animation: iconBounce 2s infinite;
+}
+
+@keyframes iconBounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+.icon-pulse {
+  animation: iconPulse 2s infinite;
+}
+
+@keyframes iconPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 彩色变体 */
+.icon-primary {
+  filter: hue-rotate(0deg) saturate(1.2) brightness(1.1);
+}
+
+.icon-secondary {
+  filter: hue-rotate(180deg) saturate(1.2) brightness(1.1);
+}
+
+.icon-success {
+  filter: hue-rotate(120deg) saturate(1.2) brightness(1.1);
+}
+
+.icon-warning {
+  filter: hue-rotate(45deg) saturate(1.2) brightness(1.1);
+}
+
+.icon-danger {
+  filter: hue-rotate(0deg) saturate(1.5) brightness(1.2);
+}
+
+/* 响应式图标 */
+@media (max-width: 768px) {
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .icon-small {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .icon-medium {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .icon-large {
+    width: 40px;
+    height: 40px;
+  }
+}

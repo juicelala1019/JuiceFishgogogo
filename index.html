@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JuiceFish Game - 超有趣的虚拟鱼养成游戏！创造你的专属小鱼伙伴，一起聊天成长，解锁惊喜成就！">
+    <meta name="keywords" content="JuiceFish,虚拟鱼,养成游戏,HTML5游戏,在线游戏,宠物养成,互动游戏">
+    <meta name="author" content="JuiceFish Team">
+    <meta property="og:title" content="JuiceFish Game - 超萌虚拟鱼养成游戏">
+    <meta property="og:description" content="快来创造你的专属小鱼伙伴！一起聊天、成长、探索奇妙的水下世界！">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <title>JuiceFish Game - 超萌虚拟鱼养成游戏</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css?v=1.3">
+    <link rel="stylesheet" href="css/responsive.css?v=1.3">
+    <link rel="stylesheet" href="css/icons.css?v=1.3">
+</head>
+<body>
+    <div id="app">
+        <!-- 游戏主容器 -->
+        <div id="game-container">
+            <!-- 头部导航 -->
+            <header class="game-header">
+                <div class="header-content">
+                    <h1 class="game-title">JuiceFish Game</h1>
+                    <div class="user-info">
+                        <span id="user-points" class="points">🌟 积分: 30</span>
+                        <span id="daily-progress" class="progress">📅 今日: 0/50</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 主游戏区域 -->
+            <main id="game-container">
+                <!-- 首页 -->
+                <div class="view" data-view="home">
+                    <div class="welcome-screen">
+                        <h1>🐠 JuiceFish Game</h1>
+                        <p>欢迎来到奇妙的水下世界！🌊<br>在这里，你将创造属于自己的超萌小鱼伙伴，<br>一起聊天、成长、探索无限可能！✨</p>
+                        <button id="create-fish-btn" class="btn btn-primary">🎉 开始我的鱼生冒险</button>
+                    </div>
+                </div>
+
+                <!-- 创建鱼页面 -->
+                <div class="view hidden" data-view="create">
+                    <div class="create-fish-container">
+                        <h2>🎨 创造你的专属小鱼伙伴</h2>
+                        <form id="fish-form">
+                            <div class="form-group">
+                                <label for="fish-name">💫 给你的小鱼起个超棒的名字吧</label>
+                                <input type="text" id="fish-name" name="fish-name" maxlength="20" placeholder="比如：小泡泡、Rainbow、星星鱼..." required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="description">✨ 描述一下你的小鱼有什么特别之处</label>
+                                <textarea id="description" name="description" maxlength="100" placeholder="比如：爱做梦的小鱼、超级活泼、喜欢唱歌..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="personality">🎭 选择你的小鱼性格</label>
+                                <select id="personality" name="personality" required>
+                                    <option value="">选择一个最符合的性格</option>
+                                    <option value="friendly">😊 超级友善 - 见谁都想聊天</option>
+                                    <option value="shy">😳 萌萌害羞 - 需要慢慢熟悉</option>
+                                    <option value="playful">🎈 活泼好动 - 精力满满小太阳</option>
+                                    <option value="calm">😌 淡定安静 - 佛系小鱼</option>
+                                    <option value="curious">🔍 好奇宝宝 - 什么都想知道</option>
+                                    <option value="gentle">🌸 温柔体贴 - 贴心小棉袄</option>
+                                    <option value="mischievous">😈 调皮捣蛋 - 小恶魔一枚</option>
+                                    <option value="brave">🦸 勇敢无畏 - 小英雄</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="color">🌈 选择你最爱的颜色</label>
+                                <select id="color" name="color" required>
+                                    <option value="">选择一个超美的颜色</option>
+                                    <option value="#FF6B6B">🌺 珊瑚红 - 热情如火</option>
+                                    <option value="#4ECDC4">🌿 青绿色 - 清新自然</option>
+                                    <option value="#45B7D1">☁️ 天蓝色 - 梦幻天空</option>
+                                    <option value="#96CEB4">🍃 薄荷绿 - 清凉夏日</option>
+                                    <option value="#FFEAA7">🍋 柠檬黄 - 阳光活力</option>
+                                    <option value="#DDA0DD">🦄 淡紫色 - 神秘优雅</option>
+                                    <option value="#98D8C8">🌊 海绿色 - 深海秘境</option>
+                                    <option value="#F7DC6F">✨ 金黄色 - 闪闪发光</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>🎯 选择超能力特质 (最多选择3个)</label>
+                                <div class="traits-selection">
+                                    <label class="trait-option">
+                                        <input type="checkbox" name="traits" value="swimmer"> 🏊 游泳健将 - 水中飞鱼
+                                    </label>
+                                    <label class="trait-option">
+                                        <input type="checkbox" name="traits" value="social"> 🎉 社交达人 - 人见人爱
+                                    </label>
+                                    <label class="trait-option">
+                                        <input type="checkbox" name="traits" value="intelligent"> 🧠 聪明伶俐 - 智慧小天才
+                                    </label>
+                                    <label class="trait-option">
+                                        <input type="checkbox" name="traits" value="artistic"> 🎨 艺术天赋 - 创意无限
+                                    </label>
+                                    <label class="trait-option">
+                                        <input type="checkbox" name="traits" value="leader"> 👑 领导能力 - 天生领袖
+                                    </label>
+                                    <label class="trait-option">
+                                        <input type="checkbox" name="traits" value="empathetic"> 💝 善解人意 - 贴心小棉袄
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>💕 设置你们的特殊关系</label>
+                                <div class="relationships-section">
+                                    <div class="relationship-item">
+                                        <label for="owner-relation">🤝 你希望和小鱼成为:</label>
+                                        <select id="owner-relation" name="owner-relation">
+                                            <option value="pet">🐾 可爱宠物 - 我来照顾你</option>
+                                            <option value="friend">👫 最佳朋友 - 无话不谈</option>
+                                            <option value="companion">🤗 亲密伙伴 - 形影不离</option>
+                                            <option value="family">👨‍👩‍👧‍👦 家人 - 血浓于水</option>
+                                        </select>
+                                    </div>
+                                    <div class="relationship-item">
+                                        <label for="other-fish-attitude">🐠 对其他小鱼的态度:</label>
+                                        <select id="other-fish-attitude" name="other-fish-attitude">
+                                            <option value="friendly">😊 超级友好 - 见鱼就想交朋友</option>
+                                            <option value="neutral">😐 保持中立 - 不主动不拒绝</option>
+                                            <option value="competitive">💪 良性竞争 - 比比谁更棒</option>
+                                            <option value="protective">🛡️ 保护欲强 - 守护大家</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary back-btn">🔙 返回</button>
+                                <button type="submit" class="btn btn-primary">🎉 创建我的小鱼伙伴</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 游戏主界面 -->
+                <div class="view hidden" data-view="game">
+                    <div class="game-main">
+                        <!-- 鱼缸区域 -->
+                        <div class="fish-tank">
+                            <div id="fish-display"></div>
+                            <div class="tank-decorations">
+                                <div class="bubble"></div>
+                                <div class="bubble"></div>
+                                <div class="bubble"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- 鱼信息面板 -->
+                        <div class="fish-info-panel">
+                            <div class="fish-stats">
+                                <h3 id="fish-name-display">-</h3>
+                                <div class="stat-item">
+                                    <span>🎯 等级:</span>
+                                    <span id="fish-level">1</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>⭐ 经验:</span>
+                                    <span id="fish-exp">0/100</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>💖 心情:</span>
+                                    <span id="fish-mood">😊</span>
+                                </div>
+                            </div>
+                            
+                            <div class="fish-actions">
+                                <button class="btn btn-small" onclick="fishManager.feedFish()">🍎 美味喂食</button>
+                                <button class="btn btn-small" onclick="fishManager.playWithFish()">🎮 快乐玩耍</button>
+                                <button class="btn btn-small" onclick="fishManager.petFish()">🤗 温柔抚摸</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 聊天区域 -->
+                    <div class="chat-section">
+                        <div class="chat-messages" id="chat-messages"></div>
+                        <div class="chat-input-container">
+                            <input type="text" id="chat-input" placeholder="和你的小鱼伙伴聊聊天吧...💬" maxlength="200">
+                            <button id="send-chat" class="btn btn-primary">💌 发送</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 成长页面 -->
+                <div class="view hidden" data-view="growth">
+                    <div class="growth-container">
+                        <h2>📈 我的成长足迹</h2>
+                        
+                        <!-- 每日统计 -->
+                        <div class="daily-stats">
+                            <div class="stat-card">
+                                <h4>🌟 今日积分</h4>
+                                <span class="stat-value" id="daily-points">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <h4>🔥 连续天数</h4>
+                                <span class="stat-value" id="streak-days">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <h4>💎 总积分</h4>
+                                <span class="stat-value" id="total-points">0</span>
+                            </div>
+                        </div>
+                        
+                        <!-- 成长进度 -->
+                        <div class="growth-progress">
+                            <h3>🚀 成长进度</h3>
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="growth-progress-fill"></div>
+                                </div>
+                                <span class="progress-text" id="growth-progress-text">0%</span>
+                            </div>
+                        </div>
+                        
+                        <!-- 成长时间线 -->
+                        <div class="growth-timeline">
+                            <h3>📅 成长时间线</h3>
+                            <div id="timeline-container"></div>
+                        </div>
+                        
+                        <!-- 成长建议 -->
+                        <div class="growth-suggestions">
+                            <h3>💡 专属成长建议</h3>
+                            <div id="suggestions-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 成就页面 -->
+                <div class="view hidden" data-view="achievements">
+                    <div class="achievements-container">
+                        <h2>🏆 成就殿堂</h2>
+                        
+                        <!-- 成就统计 -->
+                        <div class="achievement-stats">
+                            <div class="stat-card">
+                                <h4>🎉 已解锁</h4>
+                                <span class="stat-value" id="unlocked-achievements">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <h4>📊 完成度</h4>
+                                <span class="stat-value" id="achievement-percentage">0%</span>
+                            </div>
+                            <div class="stat-card">
+                                <h4>⭐ 成就积分</h4>
+                                <span class="stat-value" id="achievement-points">0</span>
+                            </div>
+                        </div>
+                        
+                        <!-- 成就列表 -->
+                        <div class="achievements-grid"></div>
+                    </div>
+                </div>
+
+                <!-- 设置页面 -->
+                <div class="view hidden" data-view="settings">
+                    <div class="settings-container">
+                        <h2>⚙️ 游戏设置</h2>
+                        
+                        <form id="settings-form">
+                            <div class="settings-group">
+                                <h3>🎮 游戏偏好</h3>
+                                
+                                <div class="setting-item">
+                                    <label>
+                                        <input type="checkbox" name="autoSave" checked>
+                                        💾 自动保存 - 再也不怕丢失进度
+                                    </label>
+                                </div>
+                                
+                                <div class="setting-item">
+                                    <label>
+                                        <input type="checkbox" name="soundEnabled" checked>
+                                        🔊 启用声音 - 听见小鱼的快乐
+                                    </label>
+                                </div>
+                                
+                                <div class="setting-item">
+                                    <label>
+                                        <input type="checkbox" name="animationsEnabled" checked>
+                                        ✨ 启用动画 - 让世界更生动
+                                    </label>
+                                </div>
+                                
+                                <div class="setting-item">
+                                    <label for="theme">🎨 主题风格</label>
+                                    <select name="theme" id="theme">
+                                        <option value="light">☀️ 浅色 - 清新明亮</option>
+                                        <option value="dark">🌙 深色 - 护眼舒适</option>
+                                        <option value="auto">🔄 自动 - 跟随系统</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="settings-group">
+                                <h3>📁 数据管理</h3>
+                                
+                                <div class="setting-item">
+                                    <button type="button" id="export-data-btn" class="btn btn-secondary">📤 导出数据 - 备份我的回忆</button>
+                                </div>
+                                
+                                <div class="setting-item">
+                                    <button type="button" id="import-data-btn" class="btn btn-secondary">📥 导入数据 - 恢复我的小鱼</button>
+                                    <input type="file" id="import-file" accept=".json" style="display: none;">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- 底部导航 -->
+        <nav class="bottom-nav">
+            <button class="nav-btn" data-nav="game">
+                <span class="nav-icon icon icon-fish icon-animated"></span>
+                <span class="nav-text">我的小鱼</span>
+            </button>
+            <button class="nav-btn" data-nav="growth">
+                <span class="nav-icon icon icon-growth icon-animated"></span>
+                <span class="nav-text">成长足迹</span>
+            </button>
+            <button class="nav-btn" data-nav="achievements">
+                <span class="nav-icon icon icon-trophy icon-animated"></span>
+                <span class="nav-text">成就殿堂</span>
+            </button>
+            <button class="nav-btn" data-nav="settings">
+                <span class="nav-icon icon icon-settings icon-animated"></span>
+                <span class="nav-text">游戏设置</span>
+            </button>
+        </nav>
+
+        <!-- 模态框 -->
+        <div id="modal-overlay" class="modal-overlay hidden">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 id="modal-title">💬 温馨提示</h3>
+                    <button class="modal-close" onclick="game.closeModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="modal-message">消息内容</div>
+                </div>
+                <div class="modal-footer">
+                    <button id="modal-cancel" class="btn btn-secondary">🚫 取消</button>
+                    <button id="modal-confirm" class="btn btn-primary">✅ 确定</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 通知容器 -->
+        <div id="notification-container"></div>
+    </div>
+
+    <!-- JavaScript 文件 -->
+    <script src="js/utils.js?v=1.2"></script>
+    <script src="js/storage.js?v=1.2"></script>
+    <script src="js/fish.js?v=1.2"></script>
+    <script src="js/chat.js?v=1.2"></script>
+    <script src="js/growth.js?v=1.2"></script>
+    <script src="js/achievements.js?v=1.2"></script>
+    <script src="js/game.js?v=1.2"></script>
+</body>
+</html>
