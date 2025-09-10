@@ -196,7 +196,52 @@ class GameStorage {
     }
     
     /**
-     * 获取鱼数据
+     * 获取所有鱼类数据
+     */
+    getAllFishData() {
+        const data = this.getData();
+        return data.fishSlots || [];
+    }
+    
+    /**
+     * 保存所有鱼类数据
+     */
+    saveAllFishData(fishSlotsData) {
+        const data = this.getData();
+        data.fishSlots = fishSlotsData;
+        this.saveData(data);
+    }
+    
+    /**
+     * 添加鱼类到历史记录
+     */
+    addFishToHistory(fishData) {
+        const data = this.getData();
+        if (!data.fishHistory) {
+            data.fishHistory = [];
+        }
+        
+        fishData.archivedAt = new Date().toISOString();
+        data.fishHistory.push(fishData);
+        
+        // 限制历史记录数量
+        if (data.fishHistory.length > 50) {
+            data.fishHistory = data.fishHistory.slice(-50);
+        }
+        
+        this.saveData(data);
+    }
+    
+    /**
+     * 获取鱼类历史记录
+     */
+    getFishHistory() {
+        const data = this.getData();
+        return data.fishHistory || [];
+    }
+    
+    /**
+     * 获取鱼数据（兼容旧版本）
      */
     getFishData() {
         return this.getData().fish;
@@ -253,21 +298,21 @@ class GameStorage {
     }
     
     /**
-     * 添加聊天记录
+     * 添加聊天消息
      */
     addChatMessage(message) {
         const data = this.getData();
         const chatMessage = {
-            id: generateId(),
             ...message,
-            timestamp: new Date().toISOString()
+            timestamp: new Date().toISOString(),
+            id: generateId()
         };
         
         data.chatHistory.push(chatMessage);
         
-        // 限制聊天记录数量（保留最近100条）
-        if (data.chatHistory.length > 100) {
-            data.chatHistory = data.chatHistory.slice(-100);
+        // 限制聊天历史长度（保留最近2000条消息）
+        if (data.chatHistory.length > 2000) {
+            data.chatHistory = data.chatHistory.slice(-2000);
         }
         
         this.saveData(data);
@@ -275,11 +320,144 @@ class GameStorage {
     }
     
     /**
-     * 获取聊天历史
+     * 获取指定鱼类的聊天历史
      */
-    getChatHistory(limit = 50) {
+    getChatHistoryByFish(fishId) {
         const data = this.getData();
-        return data.chatHistory.slice(-limit);
+        return data.chatHistory.filter(msg => msg.fishId === fishId);
+    }
+    
+    /**
+     * 获取聊天历史（支持分页和搜索）
+     */
+    getChatHistory(options = {}) {
+        const {
+            fishId = null,
+            limit = 50,
+            offset = 0,
+            search = '',
+            startDate = null,
+            endDate = null
+        } = options;
+        
+        const data = this.getData();
+        let messages = data.chatHistory || [];
+        
+        // 按鱼类ID过滤
+        if (fishId) {
+            messages = messages.filter(msg => msg.fishId === fishId);
+        }
+        
+        // 按日期范围过滤
+        if (startDate) {
+            messages = messages.filter(msg => new Date(msg.timestamp) >= new Date(startDate));
+        }
+        if (endDate) {
+            messages = messages.filter(msg => new Date(msg.timestamp) <= new Date(endDate));
+        }
+        
+        // 搜索过滤
+        if (search) {
+            const searchLower = search.toLowerCase();
+            messages = messages.filter(msg => 
+                msg.content.toLowerCase().includes(searchLower) ||
+                (msg.reply && msg.reply.toLowerCase().includes(searchLower))
+            );
+        }
+        
+        // 按时间倒序排列
+        messages.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+        
+        // 分页
+        const total = messages.length;
+        const paginatedMessages = messages.slice(offset, offset + limit);
+        
+        return {
+            messages: paginatedMessages,
+            total: total,
+            hasMore: offset + limit < total
+        };
+    }
+    
+    /**
+     * 删除聊天消息
+     */
+    deleteChatMessage(messageId) {
+        const data = this.getData();
+        data.chatHistory = data.chatHistory.filter(msg => msg.id !== messageId);
+        this.saveData(data);
+    }
+    
+    /**
+     * 清空指定鱼类的聊天历史
+     */
+    clearChatHistoryByFish(fishId) {
+        const data = this.getData();
+        data.chatHistory = data.chatHistory.filter(msg => msg.fishId !== fishId);
+        this.saveData(data);
+    }
+    
+    /**
+     * 导出聊天历史
+     */
+    exportChatHistory(fishId = null) {
+        const messages = fishId ? this.getChatHistoryByFish(fishId) : this.getData().chatHistory;
+        
+        const exportData = {
+            exportDate: new Date().toISOString(),
+            fishId: fishId,
+            totalMessages: messages.length,
+            messages: messages
+        };
+        
+        return JSON.stringify(exportData, null, 2);
+    }
+    
+    /**
+     * 获取聊天统计信息
+     */
+    getChatStatistics() {
+        const data = this.getData();
+        const messages = data.chatHistory || [];
+        
+        const stats = {
+            totalMessages: messages.length,
+            totalUserMessages: messages.filter(msg => msg.type === 'user').length,
+            totalFishMessages: messages.filter(msg => msg.type === 'fish').length,
+            fishStats: {},
+            dailyStats: {},
+            monthlyStats: {}
+        };
+        
+        // 按鱼类统计
+        messages.forEach(msg => {
+            if (!stats.fishStats[msg.fishId]) {
+                stats.fishStats[msg.fishId] = {
+                    total: 0,
+                    userMessages: 0,
+                    fishMessages: 0
+                };
+            }
+            
+            stats.fishStats[msg.fishId].total++;
+            if (msg.type === 'user') {
+                stats.fishStats[msg.fishId].userMessages++;
+            } else {
+                stats.fishStats[msg.fishId].fishMessages++;
+            }
+        });
+        
+        // 按日期统计
+        messages.forEach(msg => {
+            const date = new Date(msg.timestamp);
+            const dayKey = date.toISOString().split('T')[0];
+            const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+            
+            stats.dailyStats[dayKey] = (stats.dailyStats[dayKey] || 0) + 1;
+            stats.monthlyStats[monthKey] = (stats.monthlyStats[monthKey] || 0) + 1;
+        });
+        
+        return stats;
     }
     
     /**

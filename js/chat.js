@@ -141,9 +141,21 @@ class ChatSystem {
         const message = this.chatInput.value.trim();
         if (!message) return;
         
-        const fish = fishManager.getCurrentFish();
+        // 获取当前选中的鱼
+        let fish = null;
+        if (typeof fishTankManager !== 'undefined') {
+            fish = fishTankManager.getCurrentFish();
+        } else if (typeof fishManager !== 'undefined') {
+            fish = fishManager.getCurrentFish();
+        }
+        
         if (!fish) {
-            showNotification('请先创建一条鱼！', 'warning');
+            showNotification('请先选择一条鱼进行对话！', 'warning');
+            return;
+        }
+        
+        if (!fish.isAlive) {
+            showNotification('无法与已故的鱼对话', 'warning');
             return;
         }
         
@@ -185,16 +197,24 @@ class ChatSystem {
             
             // 更新鱼的状态
             fish.interact('chat');
-            gameStorage.saveFishData(fish.toJSON());
+            
+            // 计算动态积分奖励 (10-50积分)
+            const points = this.calculateChatPoints(message, fish);
+            
+            // 添加积分
+            const addedPoints = gameStorage.addPoints(points, '对话');
+            if (addedPoints > 0) {
+                showNotification(`+${addedPoints} 积分`, 'success', 1000);
+            }
+            
+            // 保存鱼类数据到鱼缸管理器
+            if (typeof fishTankManager !== 'undefined') {
+                fishTankManager.saveFishData();
+                fishTankManager.renderTankGrid();
+            }
             
             // 增加聊天次数
             const chatCount = gameStorage.incrementChatCount();
-            
-            // 添加积分
-            const points = gameStorage.addPoints(5, '对话');
-            if (points > 0) {
-                showNotification(`+${points} 积分`, 'success', 1000);
-            }
             
             // 检查成就
             this.checkChatAchievements(chatCount);
@@ -439,23 +459,94 @@ class ChatSystem {
     loadChatHistory() {
         if (!this.chatMessages) return;
         
-        const history = gameStorage.getChatHistory(20);
+        // 获取当前选中的鱼
+        let currentFish = null;
+        if (typeof fishTankManager !== 'undefined') {
+            currentFish = fishTankManager.getCurrentFish();
+        }
         
-        // 清空现有消息
-        this.chatMessages.innerHTML = '';
-        
-        if (history.length === 0) {
-            const welcomeMessage = document.createElement('div');
-            welcomeMessage.className = 'chat-message fish';
-            welcomeMessage.textContent = '欢迎来到文字养鱼世界！创建一条鱼开始对话吧！';
-            this.chatMessages.appendChild(welcomeMessage);
+        if (!currentFish) {
+            this.chatMessages.innerHTML = '<div class="no-chat-history">请选择一条鱼开始对话</div>';
             return;
         }
         
-        // 显示历史消息
-        history.forEach(message => {
-            this.addMessage(message.content, message.type);
+        // 获取该鱼的聊天历史
+        const historyData = gameStorage.getChatHistory({
+            fishId: currentFish.id,
+            limit: 100
         });
+        
+        this.chatMessages.innerHTML = '';
+        
+        if (historyData.messages.length === 0) {
+            this.chatMessages.innerHTML = `
+                <div class="welcome-message">
+                    <div class="fish-avatar" style="background-color: ${currentFish.color}">
+                        ${currentFish.getEmoji()}
+                    </div>
+                    <p>你好！我是 ${currentFish.getDisplayName()}，很高兴见到你！</p>
+                    <p>开始我们的第一次对话吧～</p>
+                </div>
+            `;
+        } else {
+            // 按时间正序显示历史消息
+            historyData.messages.reverse().forEach(message => {
+                this.addMessage(message.content, message.type, false);
+                if (message.reply && message.type === 'user') {
+                    this.addMessage(message.reply, 'fish', false);
+                }
+            });
+        }
+        
+        this.scrollToBottom();
+    }
+    
+    /**
+     * 计算聊天积分奖励 (10-50积分)
+     */
+    calculateChatPoints(message, fish) {
+        let basePoints = 10;
+        let bonusPoints = 0;
+        
+        // 消息长度奖励 (最多+10分)
+        const messageLength = message.length;
+        if (messageLength > 50) bonusPoints += 5;
+        if (messageLength > 100) bonusPoints += 5;
+        
+        // 鱼类等级奖励 (最多+10分)
+        const levelBonus = Math.min(10, fish.level * 1);
+        bonusPoints += levelBonus;
+        
+        // 鱼类心情奖励 (最多+10分)
+        const moodBonus = Math.floor(fish.mood / 10);
+        bonusPoints += moodBonus;
+        
+        // 特质奖励 (最多+10分)
+        const traitBonus = Math.min(10, fish.traits.length * 2);
+        bonusPoints += traitBonus;
+        
+        // 时间奖励 - 连续对话间隔短有奖励 (最多+5分)
+        const now = new Date();
+        const lastInteraction = new Date(fish.lastInteraction);
+        const timeDiff = (now - lastInteraction) / (1000 * 60); // 分钟
+        
+        if (timeDiff < 5) {
+            bonusPoints += 5; // 5分钟内连续对话
+        } else if (timeDiff < 15) {
+            bonusPoints += 3; // 15分钟内对话
+        }
+        
+        // 关键词奖励 (最多+5分)
+        const keywords = ['爱', '喜欢', '开心', '快乐', '谢谢', '朋友', '陪伴'];
+        const hasKeyword = keywords.some(keyword => message.includes(keyword));
+        if (hasKeyword) {
+            bonusPoints += 5;
+        }
+        
+        // 确保总积分在10-50范围内
+        const totalPoints = Math.min(50, Math.max(10, basePoints + bonusPoints));
+        
+        return totalPoints;
     }
     
     /**
@@ -467,6 +558,14 @@ class ChatSystem {
             if (unlocked) {
                 showNotification('解锁成就：健谈者！', 'success');
             }
+        }
+        
+        if (chatCount >= 50) {
+            gameStorage.unlockAchievement('socialButterfly');
+        }
+        
+        if (chatCount >= 100) {
+            gameStorage.unlockAchievement('fishWhisperer');
         }
     }
     

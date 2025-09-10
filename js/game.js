@@ -55,9 +55,12 @@ class Game {
     async initializeSystems() {
         // 检查必要的系统是否存在
         const requiredSystems = [
-            'gameStorage', 'fishManager', 'chatSystem', 
+            'gameStorage', 'chatSystem', 
             'growthSystem', 'achievementSystem'
         ];
+        
+        // 初始化鱼缸管理器
+        window.fishTankManager = new FishTankManager();
         
         // 等待系统加载完成
         let attempts = 0;
@@ -92,8 +95,8 @@ class Game {
         this.loadSettings();
         
         // 检查是否有现有的鱼
-        const data = gameStorage.getData();
-        if (data.fish) {
+        const fishData = gameStorage.getAllFishData();
+        if (fishData && fishData.some(fish => fish !== null)) {
             this.currentView = 'game';
         }
         
@@ -426,17 +429,34 @@ class Game {
         }
         
         try {
-            // 创建鱼
-            const fish = fishManager.createFish(fishData);
-            
-            // 保存数据
-            gameStorage.saveData();
-            
-            // 显示成功消息
-            showNotification(`欢迎 ${fish.name} 来到这个世界！`, 'success');
-            
-            // 导航到游戏界面
-            this.navigateTo('game');
+            // 创建鱼到指定槽位
+            if (typeof fishTankManager !== 'undefined') {
+                const slotIndex = fishTankManager.selectedSlot;
+                const success = fishTankManager.addFish(slotIndex, fishData);
+                
+                if (success) {
+                    // 解锁成就
+                    gameStorage.unlockAchievement('firstFish');
+                    
+                    // 添加积分
+                    gameStorage.addPoints(10, '创建新鱼');
+                    
+                    // 记录成长事件
+                    gameStorage.addGrowthEvent({
+                        type: 'fishCreated',
+                        fishName: fishData.name,
+                        timestamp: new Date().toISOString()
+                    });
+                    
+                    this.navigateTo('game');
+                    showNotification(`${fishData.name} 创建成功！`, 'success');
+                    
+                    // 重置表单
+                    form.reset();
+                }
+            } else {
+                showNotification('系统未准备就绪，请稍后重试', 'error');
+            }
             
             // 检查成就
             achievementSystem.checkAllAchievements();
