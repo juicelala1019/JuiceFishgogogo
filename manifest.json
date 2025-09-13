@@ -1,0 +1,66 @@
+{
+  "name": "JuiceFISH - 文字养鱼游戏",
+  "short_name": "JuiceFISH",
+  "description": "一款有趣的文字养鱼联网小游戏，体验虚拟养鱼的乐趣",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#FF9A00",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9InVybCgjZ3JhZGllbnQwX2xpbmVhcl8xXzEpIi8+CjxwYXRoIGQ9Ik05NiAxNDRDMTIyLjUxIDE0NCAxNDQgMTIyLjUxIDE0NCA5NkMxNDQgNjkuNDkgMTIyLjUxIDQ4IDk2IDQ4QzY5LjQ5IDQ4IDQ4IDY5LjQ5IDQ4IDk2QzQ4IDEyMi41MSA2OS40OSAxNDQgOTYgMTQ0WiIgZmlsbD0iIzAwQzFENCIvPgo8cGF0aCBkPSJNOTYgMTI4QzExMy42NzMgMTI4IDEyOCAxMTMuNjczIDEyOCA5NkMxMjggNzguMzI3IDExMy42NzMgNjQgOTYgNjRDNzguMzI3IDY0IDY0IDc4LjMyNyA2NCA5NkM2NCAxMTMuNjczIDc4LjMyNyAxMjggOTYgMTI4WiIgZmlsbD0iI0ZGOUEwMCIvPgo8Y2lyY2xlIGN4PSI4OCIgY3k9Ijg4IiByPSI4IiBmaWxsPSIjZmZmZmZmIi8+CjxjaXJjbGUgY3g9Ijg4IiBjeT0iODgiIHI9IjQiIGZpbGw9IiMwMDAwMDAiLz4KPHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMV8xIiB4MT0iMCIgeTE9IjAiIHgyPSIxOTIiIHkyPSIxOTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzAwQzFENCIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRjlBMDAiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iNjQiIGZpbGw9InVybCgjZ3JhZGllbnQwX2xpbmVhcl8xXzEpIi8+CjxwYXRoIGQ9Ik0yNTYgMzg0QzMyNi42OTIgMzg0IDM4NCAzMjYuNjkyIDM4NCAyNTZDMzg0IDE4NS4zMDggMzI2LjY5MiAxMjggMjU2IDEyOEMxODUuMzA4IDEyOCAxMjggMTg1LjMwOCAxMjggMjU2QzEyOCAzMjYuNjkyIDE4NS4zMDggMzg0IDI1NiAzODRaIiBmaWxsPSIjMDBDMUQ0Ii8+CjxwYXRoIGQ9Ik0yNTYgMzQwQzMwMi40NjQgMzQwIDM0MCAzMDIuNDY0IDM0MCAyNTZDMzQwIDIwOS41MzYgMzAyLjQ2NCAxNzIgMjU2IDE3MkMyMDkuNTM2IDE3MiAxNzIgMjA5LjUzNiAxNzIgMjU2QzE3MiAzMDIuNDY0IDIwOS41MzYgMzQwIDI1NiAzNDBaIiBmaWxsPSIjRkY5QTAwIi8+CjxjaXJjbGUgY3g9IjIzMiIgY3k9IjIzMiIgcj0iMjAiIGZpbGw9IiNmZmZmZmYiLz4KPGNpcmNsZSBjeD0iMjMyIiBjeT0iMjMyIiByPSIxMCIgZmlsbD0iIzAwMDAwMCIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudDBfbGluZWFyXzFfMSIgeDE9IjAiIHkxPSIwIiB4Mj0iNTEyIiB5Mj0iNTEyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiMwMEMxRDQiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkY5QTAwIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+Cg==",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["games", "entertainment"],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjU2OCIgdmlld0JveD0iMCAwIDMyMCA1NjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iNTY4IiBmaWxsPSIjZjhmOWZhIi8+CjxyZWN0IHg9IjE2IiB5PSI2NCIgd2lkdGg9IjI4OCIgaGVpZ2h0PSI0OCIgcng9IjI0IiBmaWxsPSJ1cmwoI2dyYWRpZW50MF9saW5lYXJfMV8xKSIvPgo8dGV4dCB4PSIxNjAiIHk9Ijk2IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SnVpY2VGSVNIPC90ZXh0Pgo8cmVjdCB4PSIxNiIgeT0iMTI4IiB3aWR0aD0iMjg4IiBoZWlnaHQ9IjMyMCIgcng9IjE2IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjIiLz4KPHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjU2OCIgdmlld0JveD0iMCAwIDMyMCA1NjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMV8xIiB4MT0iMTYiIHkxPSI2NCIgeDI9IjMwNCIgeTI9IjExMiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjMDBDMUQ0Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZGOUEwMCIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=",
+      "sizes": "320x568",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "我的鱼池",
+      "short_name": "鱼池",
+      "description": "查看我的鱼儿们",
+      "url": "/?tab=pond",
+      "icons": [
+        {
+          "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHZpZXdCb3g9IjAgMCA5NiA5NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDgiIGN5PSI0OCIgcj0iNDgiIGZpbGw9IiMwMEMxRDQiLz4KPHBhdGggZD0iTTQ4IDcyQzYxLjI1NDggNzIgNzIgNjEuMjU0OCA3MiA0OEM3MiAzNC43NDUyIDYxLjI1NDggMjQgNDggMjRDMzQuNzQ1MiAyNCAyNCAzNC43NDUyIDI0IDQ4QzI0IDYxLjI1NDggMzQuNzQ1MiA3MiA0OCA3MloiIGZpbGw9IiNGRjlBMDAiLz4KPGNpcmNsZSBjeD0iNDQiIGN5PSI0NCIgcj0iNCIgZmlsbD0iI2ZmZmZmZiIvPgo8Y2lyY2xlIGN4PSI0NCIgY3k9IjQ0IiByPSIyIiBmaWxsPSIjMDAwMDAwIi8+Cjwvc3ZnPgo=",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "任务中心",
+      "short_name": "任务",
+      "description": "查看每日任务",
+      "url": "/?tab=tasks",
+      "icons": [
+        {
+          "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHZpZXdCb3g9IjAgMCA5NiA5NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDgiIGN5PSI0OCIgcj0iNDgiIGZpbGw9IiNGRjlBMDAiLz4KPHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSI4IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzYgNDhMNDQgNTZMNjAgNDAiIHN0cm9rZT0iIzAwQzFENCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

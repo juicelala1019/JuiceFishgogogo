@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JuiceFISH - 一款有趣的文字养鱼联网小游戏，体验虚拟养鱼的乐趣">
+    <meta name="keywords" content="养鱼游戏,文字游戏,H5游戏,休闲游戏,虚拟宠物">
+    <meta name="author" content="JuiceFISH Team">
+    <meta name="theme-color" content="#FF9A00">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="JuiceFISH">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9InVybCgjZ3JhZGllbnQwX2xpbmVhcl8xXzEpIi8+CjxwYXRoIGQ9Ik0xNiAyNEMyMC40MTgzIDI0IDI0IDIwLjQxODMgMjQgMTZDMjQgMTEuNTgxNyAyMC40MTgzIDggMTYgOEMxMS41ODE3IDggOCAxMS41ODE3IDggMTZDOCAyMC40MTgzIDExLjU4MTcgMjQgMTYgMjRaIiBmaWxsPSIjRkY5QTAwIi8+CjxjaXJjbGUgY3g9IjE0IiBjeT0iMTQiIHI9IjIiIGZpbGw9IiNmZmZmZmYiLz4KPGNpcmNsZSBjeD0iMTQiIGN5PSIxNCIgcj0iMSIgZmlsbD0iIzAwMDAwMCIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudDBfbGluZWFyXzFfMSIgeDE9IjAiIHkxPSIwIiB4Mj0iMzIiIHkyPSIzMiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjMDBDMUQ0Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZGOUEwMCIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=">
+    <title>JuiceFISH - 文字养鱼游戏</title>
+    <link rel="stylesheet" href="styles.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 开屏动画 -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="logo-container">
+            <div class="juicefish-logo">
+                <div class="fish-body">
+                    <div class="fish-eye"></div>
+                    <div class="fish-gills"></div>
+                </div>
+                <div class="fish-fins">
+                    <div class="fin top"></div>
+                    <div class="fin bottom"></div>
+                    <div class="fin tail"></div>
+                </div>
+                <div class="logo-text">JuiceFISH</div>
+            </div>
+            <div class="loading-text">正在加载...</div>
+        </div>
+    </div>
+
+    <!-- 主游戏界面 -->
+    <div id="game-container" class="game-container hidden">
+        <!-- 导航栏 -->
+        <header class="navbar">
+            <div class="nav-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQwIiB2aWV3Qm94PSIwIDAgMTAwIDQwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8IS0tIEZpc2ggYm9keSAtLT4KPGVsbGlwc2UgY3g9IjIwIiBjeT0iMjAiIHJ4PSIxNSIgcnk9IjEwIiBmaWxsPSJ1cmwoI2dyYWRpZW50MCkiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPCEtLSBGaXNoIGV5ZSAtLT4KPGNpcmNsZSBjeD0iMTUiIGN5PSIxNyIgcj0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iMTUiIGN5PSIxNyIgcj0iMS41IiBmaWxsPSIjMDAwIi8+CjwhLS0gRmlzaCBmaW5zIC0tPgo8cGF0aCBkPSJNMzUgMjBMMjggMTVMMjggMjVaIiBmaWxsPSJ1cmwoI2dyYWRpZW50MSkiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxwYXRoIGQ9Ik0yMCAxMEwyNSA1TDMwIDEwWiIgZmlsbD0idXJsKCNncmFkaWVudDEpIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMSIvPgo8cGF0aCBkPSJNMjAgMzBMMjUgMzVMMzAgMzBaIiBmaWxsPSJ1cmwoI2dyYWRpZW50MSkiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxIi8+CjwhLS0gVGV4dCAtLT4KPHRleHQgeD0iNDUiIHk9IjE2IiBmb250LWZhbWlseT0iUG9wcGlucywgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iI0ZGOUEwMCI+SnVpY2U8L3RleHQ+Cjx0ZXh0IHg9IjQ1IiB5PSIyOCIgZm9udC1mYW1pbHk9IlBvcHBpbnMsIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiNGRjlBMDAiPkZJU0g8L3RleHQ+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgo8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkY2QjZCIi8+CjxzdG9wIG9mZnNldD0iMjUlIiBzdG9wLWNvbG9yPSIjNEVDREM0Ii8+CjxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjNDVCN0QxIi8+CjxzdG9wIG9mZnNldD0iNzUlIiBzdG9wLWNvbG9yPSIjOTZDRUI0Ii8+CjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0ZGRUFBNyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgo8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDBDMUQ0Ii8+CjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0ZGOUEwMCIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=" alt="JuiceFISH Logo" class="logo-image">
+            </div>
+            <div class="nav-stats">
+                <div class="stat-item">
+                    <span class="stat-icon">🐟</span>
+                    <span id="fish-count">0/12</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">🌾</span>
+                    <span id="food-count">1000</span>
+                </div>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-btn" data-tab="friends">好友</button>
+                <button class="nav-btn" data-tab="achievements">成就</button>
+                <button class="nav-btn" data-tab="settings">设置</button>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 鱼池区域 -->
+            <section id="fish-tank" class="fish-tank-section active">
+                <div class="tank-header">
+                    <h2>我的鱼池</h2>
+                    <button id="add-fish-btn" class="primary-btn">添加新鱼</button>
+                </div>
+                
+                <div class="fish-grid" id="fish-grid">
+                    <!-- 鱼类卡片将动态生成 -->
+                </div>
+
+                <div class="tank-decorations">
+                    <h3>鱼池装饰</h3>
+                    <div class="decoration-options">
+                        <button class="decoration-btn active" data-theme="ocean">海洋主题</button>
+                        <button class="decoration-btn" data-theme="coral">珊瑚主题</button>
+                        <button class="decoration-btn" data-theme="deep">深海主题</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 任务系统 -->
+            <section id="tasks" class="tasks-section">
+                <div class="section-header">
+                    <h2>每日任务</h2>
+                    <span class="refresh-time">刷新时间: 24:00</span>
+                </div>
+                <div class="task-list" id="task-list">
+                    <!-- 任务项将动态生成 -->
+                </div>
+            </section>
+
+            <!-- 好友系统 -->
+            <section id="friends" class="friends-section hidden">
+                <div class="section-header">
+                    <h2>好友排行榜</h2>
+                    <button id="add-friend-btn" class="secondary-btn">添加好友</button>
+                </div>
+                <div class="friends-list" id="friends-list">
+                    <!-- 好友列表将动态生成 -->
+                </div>
+            </section>
+
+            <!-- 成就系统 -->
+            <section id="achievements" class="achievements-section hidden">
+                <div class="section-header">
+                    <h2>成就收集</h2>
+                    <div class="achievement-stats">
+                        <span>已获得: <span id="achievement-count">0</span>/50</span>
+                    </div>
+                </div>
+                <div class="achievement-grid" id="achievement-grid">
+                    <!-- 成就卡片将动态生成 -->
+                </div>
+            </section>
+
+            <!-- 设置页面 -->
+            <section id="settings" class="settings-section hidden">
+                <div class="section-header">
+                    <h2>游戏设置</h2>
+                </div>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <label>音效</label>
+                        <input type="checkbox" id="sound-toggle" checked>
+                    </div>
+                    <div class="setting-item">
+                        <label>自动存档</label>
+                        <input type="checkbox" id="auto-save-toggle" checked>
+                    </div>
+                    <div class="setting-item">
+                        <label>推送通知</label>
+                        <input type="checkbox" id="notification-toggle">
+                    </div>
+                    <div class="setting-item">
+                        <button id="export-data-btn" class="secondary-btn">导出数据</button>
+                        <button id="import-data-btn" class="secondary-btn">导入数据</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 弹窗模态框 -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <!-- 添加新鱼弹窗 -->
+        <div id="add-fish-modal" class="modal hidden">
+            <div class="modal-header">
+                <h3>添加新鱼</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-content">
+                <div class="fish-creation">
+                    <div class="creation-step">
+                        <label>选择外观:</label>
+                        <div class="appearance-options">
+                            <button class="appearance-btn" data-type="goldfish">金鱼</button>
+                            <button class="appearance-btn" data-type="tropical">热带鱼</button>
+                            <button class="appearance-btn" data-type="koi">锦鲤</button>
+                            <button class="appearance-btn" data-type="angelfish">神仙鱼</button>
+                            <button class="appearance-btn" data-type="clownfish">小丑鱼</button>
+                        </div>
+                    </div>
+                    <div class="creation-step">
+                        <label>选择性格:</label>
+                        <div class="personality-options">
+                            <button class="personality-btn" data-type="active">活泼</button>
+                            <button class="personality-btn" data-type="calm">温和</button>
+                            <button class="personality-btn" data-type="shy">害羞</button>
+                        </div>
+                    </div>
+                    <div class="creation-step">
+                        <label>鱼儿名字:</label>
+                        <input type="text" id="fish-name-input" placeholder="给你的鱼儿起个名字">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="create-fish-btn" class="primary-btn">创建鱼儿</button>
+                <button class="cancel-btn">取消</button>
+            </div>
+        </div>
+
+        <!-- 鱼儿详情弹窗 -->
+        <div id="fish-detail-modal" class="modal hidden">
+            <div class="modal-header">
+                <h3 id="fish-detail-name">鱼儿详情</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-content">
+                <div class="fish-detail-content">
+                    <div class="fish-avatar" id="fish-detail-avatar"></div>
+                    <div class="fish-stats">
+                        <div class="stat-row">
+                            <span>年龄:</span>
+                            <span id="fish-age">0天</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>健康度:</span>
+                            <div class="health-bar">
+                                <div class="health-fill" id="fish-health-fill"></div>
+                                <span id="fish-health-text">100%</span>
+                            </div>
+                        </div>
+                        <div class="stat-row">
+                            <span>性格:</span>
+                            <span id="fish-personality">活泼</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>特殊技能:</span>
+                            <span id="fish-skills">无</span>
+                        </div>
+                    </div>
+                    <div class="interaction-area">
+                        <h4>与鱼儿对话</h4>
+                        <div class="chat-history" id="chat-history">
+                            <!-- 对话历史 -->
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="chat-input" placeholder="和鱼儿说些什么...">
+                            <button id="send-message-btn" class="primary-btn">发送</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="feed-fish-btn" class="primary-btn">喂食 (消耗10饲料)</button>
+                <button id="breed-fish-btn" class="secondary-btn">配对繁殖</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航 -->
+    <nav class="bottom-nav">
+        <button class="nav-tab active" data-tab="fish-tank">
+            <span class="tab-icon">🐠</span>
+            <span class="tab-text">鱼池</span>
+        </button>
+        <button class="nav-tab" data-tab="tasks">
+            <span class="tab-icon">📋</span>
+            <span class="tab-text">任务</span>
+        </button>
+        <button class="nav-tab" data-tab="friends">
+            <span class="tab-icon">👥</span>
+            <span class="tab-text">好友</span>
+        </button>
+        <button class="nav-tab" data-tab="achievements">
+            <span class="tab-icon">🏆</span>
+            <span class="tab-text">成就</span>
+        </button>
+    </nav>
+
+    <script src="game.min.js"></script>
+</body>
+</html>
