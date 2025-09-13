@@ -1,0 +1,439 @@
+/* 响应式设计 */
+
+/* 平板设备 (768px - 1024px) */
+@media (max-width: 1024px) {
+    .game-main {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .fish-tank {
+        min-height: 300px;
+    }
+    
+    .game-title {
+        font-size: 2em;
+    }
+    
+    .user-info {
+        flex-direction: column;
+        gap: 10px;
+        font-size: 1em;
+    }
+}
+
+/* 手机设备 (最大768px) */
+@media (max-width: 768px) {
+    #app {
+        padding: 10px;
+    }
+    
+    #game-container {
+        border-radius: 15px;
+    }
+    
+    .game-header {
+        padding: 15px;
+    }
+    
+    .header-content {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .game-title {
+        font-size: 1.8em;
+    }
+    
+    .user-info {
+        flex-direction: row;
+        justify-content: center;
+        gap: 15px;
+        font-size: 0.9em;
+    }
+    
+    .game-main {
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .fish-tank {
+        min-height: 250px;
+        padding: 15px;
+    }
+    
+    .tank-container {
+        min-height: 220px;
+    }
+    
+    .fish-placeholder {
+        padding: 20px;
+        font-size: 1em;
+    }
+    
+    .fish {
+        font-size: 2.5em;
+    }
+    
+    .panel-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .tab-btn {
+        flex: 1 1 50%;
+        padding: 12px 8px;
+        font-size: 0.9em;
+    }
+    
+    .tab-content {
+        padding: 15px;
+        min-height: 350px;
+    }
+    
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        padding: 10px;
+        font-size: 16px; /* 防止iOS缩放 */
+    }
+    
+    .btn-primary,
+    .btn-secondary {
+        padding: 12px 20px;
+        font-size: 1em;
+        width: 100%;
+    }
+    
+    .chat-container {
+        height: 300px;
+    }
+    
+    .chat-message {
+        max-width: 90%;
+        font-size: 0.9em;
+    }
+    
+    .growth-stats {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 10px;
+    }
+    
+    .stat-item {
+        padding: 15px 10px;
+    }
+    
+    .stat-value {
+        font-size: 1.5em;
+    }
+    
+    .achievements-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .achievement-item {
+        padding: 15px;
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .achievement-icon {
+        font-size: 2em;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 10px;
+    }
+    
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding: 15px;
+    }
+    
+    .modal-footer {
+        flex-direction: column;
+    }
+    
+    .modal-footer button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .modal-footer button:last-child {
+        margin-bottom: 0;
+    }
+}
+
+/* 小屏手机 (最大480px) */
+@media (max-width: 480px) {
+    .game-title {
+        font-size: 1.5em;
+    }
+    
+    .user-info {
+        font-size: 0.8em;
+    }
+    
+    .points, .progress {
+        padding: 6px 12px;
+    }
+    
+    .fish-tank {
+        min-height: 200px;
+        padding: 10px;
+    }
+    
+    .tank-container {
+        min-height: 180px;
+    }
+    
+    .fish {
+        font-size: 2em;
+    }
+    
+    .tab-btn {
+        padding: 10px 6px;
+        font-size: 0.8em;
+    }
+    
+    .tab-content {
+        padding: 10px;
+        min-height: 300px;
+    }
+    
+    .form-group {
+        margin-bottom: 15px;
+    }
+    
+    .form-group label {
+        font-size: 0.9em;
+    }
+    
+    .chat-container {
+        height: 250px;
+    }
+    
+    .growth-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .stat-item {
+        padding: 10px;
+    }
+    
+    .stat-label {
+        font-size: 0.8em;
+    }
+    
+    .stat-value {
+        font-size: 1.3em;
+    }
+}
+
+/* 横屏模式优化 */
+@media (max-height: 600px) and (orientation: landscape) {
+    #app {
+        padding: 5px;
+    }
+    
+    .game-header {
+        padding: 10px 15px;
+    }
+    
+    .game-title {
+        font-size: 1.5em;
+    }
+    
+    .user-info {
+        font-size: 0.9em;
+    }
+    
+    .game-main {
+        grid-template-columns: 1fr 1fr;
+        padding: 10px;
+        gap: 10px;
+    }
+    
+    .fish-tank {
+        min-height: 200px;
+    }
+    
+    .tab-content {
+        min-height: 200px;
+        padding: 10px;
+    }
+    
+    .chat-container {
+        height: 180px;
+    }
+}
+
+/* 高分辨率屏幕优化 */
+@media (min-width: 1200px) {
+    .game-title {
+        font-size: 3em;
+    }
+    
+    .user-info {
+        font-size: 1.2em;
+    }
+    
+    .fish-tank {
+        min-height: 500px;
+    }
+    
+    .fish {
+        font-size: 4em;
+    }
+    
+    .tab-content {
+        min-height: 500px;
+        padding: 30px;
+    }
+    
+    .chat-container {
+        height: 400px;
+    }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+    .tab-btn:hover,
+    .btn-primary:hover,
+    .btn-secondary:hover,
+    .achievement-item:hover {
+        transform: none;
+    }
+    
+    .fish-placeholder:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.8);
+    }
+    
+    /* 增加触摸目标大小 */
+    .tab-btn {
+        min-height: 44px;
+    }
+    
+    .btn-primary,
+    .btn-secondary {
+        min-height: 44px;
+    }
+    
+    .modal-close {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    }
+    
+    #game-container {
+        background: rgba(44, 62, 80, 0.95);
+        color: #ecf0f1;
+    }
+    
+    .control-panel {
+        background: #34495e;
+    }
+    
+    .panel-tabs {
+        background: #2c3e50;
+    }
+    
+    .tab-btn.active {
+        background: #34495e;
+        color: #3498db;
+    }
+    
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        background: #2c3e50;
+        border-color: #34495e;
+        color: #ecf0f1;
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+        border-color: #3498db;
+    }
+    
+    .chat-messages {
+        background: #2c3e50;
+        border-color: #34495e;
+    }
+    
+    .chat-message.fish {
+        background: #34495e;
+        color: #ecf0f1;
+    }
+    
+    .stat-item,
+    .achievement-item,
+    .timeline-container {
+        background: #34495e;
+        color: #ecf0f1;
+    }
+    
+    .modal-content {
+        background: #2c3e50;
+        color: #ecf0f1;
+    }
+}
+
+/* 减少动画效果（用户偏好） */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .fish {
+        animation: none;
+    }
+    
+    .bubble {
+        animation: none;
+    }
+}
+
+/* 打印样式 */
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+    
+    #game-container {
+        box-shadow: none;
+        background: white;
+    }
+    
+    .game-header {
+        background: #f8f9fa;
+        color: black;
+    }
+    
+    .fish-tank {
+        background: #f8f9fa;
+        border: 1px solid #ddd;
+    }
+    
+    .bubble,
+    .modal-overlay {
+        display: none;
+    }
+}
